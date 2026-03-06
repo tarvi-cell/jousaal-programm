@@ -1,0 +1,2033 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BEAST MODE — Sinu Jõusaali Programm</title>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --dark: #111111;
+    --card: #1a1a1a;
+    --border: #2a2a2a;
+    --orange: #ff6b00;
+    --orange-dim: #cc5500;
+    --yellow: #ffd600;
+    --white: #f5f5f5;
+    --gray: #888;
+    --light-gray: #ccc;
+    --green: #00e676;
+    --red: #ff3d3d;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 40px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255,107,0,0.18) 0%, transparent 70%),
+      radial-gradient(ellipse 60% 40% at 20% 80%, rgba(255,214,0,0.08) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 13px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--orange);
+    background: rgba(255,107,0,0.12);
+    border: 1px solid rgba(255,107,0,0.3);
+    padding: 8px 20px;
+    border-radius: 2px;
+    margin-bottom: 30px;
+    animation: fadeDown 0.8s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: clamp(64px, 15vw, 140px);
+    line-height: 0.9;
+    color: var(--white);
+    letter-spacing: -2px;
+    animation: fadeDown 0.8s ease 0.1s both;
+  }
+
+  .hero-title span {
+    color: var(--orange);
+    display: block;
+  }
+
+  .hero-sub {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(18px, 4vw, 28px);
+    font-weight: 600;
+    color: var(--gray);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 16px;
+    animation: fadeDown 0.8s ease 0.2s both;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    margin-top: 50px;
+    animation: fadeUp 0.8s ease 0.4s both;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .stat-box {
+    text-align: center;
+  }
+
+  .stat-number {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: 48px;
+    color: var(--orange);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gray);
+    margin-top: 4px;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    animation: bounce 2s infinite;
+    color: var(--orange);
+    font-size: 24px;
+  }
+
+  /* SECTION */
+  .section {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 60px 20px;
+  }
+
+  .section-label {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 8px;
+  }
+
+  .section-title {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: clamp(32px, 6vw, 52px);
+    line-height: 1;
+    margin-bottom: 40px;
+  }
+
+  /* MOTIVATION CARDS */
+  .motiv-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .motiv-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--orange);
+    padding: 24px;
+    border-radius: 4px;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+
+  .motiv-card:hover {
+    transform: translateY(-3px);
+    border-left-color: var(--yellow);
+  }
+
+  .motiv-icon { font-size: 32px; margin-bottom: 12px; }
+
+  .motiv-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    color: var(--white);
+  }
+
+  .motiv-card p {
+    font-size: 15px;
+    color: var(--light-gray);
+    line-height: 1.6;
+  }
+
+  /* QUOTE */
+  .quote-block {
+    background: linear-gradient(135deg, rgba(255,107,0,0.1), rgba(255,214,0,0.05));
+    border: 1px solid rgba(255,107,0,0.25);
+    border-radius: 4px;
+    padding: 32px 36px;
+    margin: 40px 0;
+    position: relative;
+  }
+
+  .quote-block::before {
+    content: '"';
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: 100px;
+    color: var(--orange);
+    opacity: 0.2;
+    position: absolute;
+    top: -20px;
+    left: 20px;
+    line-height: 1;
+  }
+
+  .quote-text {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: clamp(20px, 4vw, 28px);
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--white);
+    margin-bottom: 12px;
+  }
+
+  .quote-author {
+    font-size: 14px;
+    color: var(--orange);
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+
+  /* DIVIDER */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 0;
+  }
+
+  /* WEEK TABS */
+  .tab-bar {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+  }
+
+  .tab-btn {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--gray);
+    padding: 10px 20px;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .tab-btn.active {
+    background: var(--orange);
+    border-color: var(--orange);
+    color: #000;
+  }
+
+  .tab-btn:hover:not(.active) {
+    border-color: var(--orange);
+    color: var(--white);
+  }
+
+  /* WORKOUT CARD */
+  .workout-grid {
+    display: grid;
+    gap: 12px;
+  }
+
+  .day-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .day-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.2s;
+  }
+
+  .day-header:hover { background: rgba(255,107,0,0.06); }
+
+  .day-header.rest { cursor: default; }
+
+  .day-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .day-num {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: 28px;
+    color: var(--orange);
+    line-height: 1;
+    width: 36px;
+  }
+
+  .day-info h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .day-info .day-type {
+    font-size: 13px;
+    color: var(--gray);
+    letter-spacing: 1px;
+  }
+
+  .day-badge {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 5px 12px;
+    border-radius: 2px;
+  }
+
+  .badge-active { background: rgba(255,107,0,0.15); color: var(--orange); border: 1px solid rgba(255,107,0,0.3); }
+  .badge-rest { background: rgba(136,136,136,0.1); color: var(--gray); border: 1px solid rgba(136,136,136,0.2); }
+  .badge-cardio { background: rgba(0,230,118,0.1); color: var(--green); border: 1px solid rgba(0,230,118,0.2); }
+
+  .chevron {
+    color: var(--gray);
+    font-size: 20px;
+    transition: transform 0.3s;
+    margin-left: 12px;
+  }
+
+  .day-card.open .chevron { transform: rotate(180deg); }
+
+  .exercise-table {
+    display: none;
+    padding: 0 20px 20px;
+  }
+
+  .day-card.open .exercise-table { display: block; }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+  }
+
+  thead th {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gray);
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  tbody tr { border-bottom: 1px solid rgba(255,255,255,0.04); }
+  tbody tr:last-child { border-bottom: none; }
+
+  tbody td {
+    padding: 12px 10px;
+    vertical-align: top;
+  }
+
+  .ex-name {
+    font-weight: 600;
+    color: var(--white);
+  }
+
+  .ex-name[data-ex] {
+    cursor: pointer;
+    border-bottom: 1px dashed rgba(255,107,0,0.4);
+    transition: color 0.2s;
+  }
+
+  .ex-name[data-ex]:hover {
+    color: var(--orange);
+  }
+
+  .ex-name[data-ex]::after {
+    content: ' ?';
+    font-size: 11px;
+    color: var(--orange);
+    opacity: 0.6;
+    font-weight: 400;
+  }
+
+  .ex-sets {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--orange);
+    white-space: nowrap;
+  }
+
+  .ex-rest {
+    font-size: 13px;
+    color: var(--gray);
+    white-space: nowrap;
+  }
+
+  .ex-tip {
+    font-size: 13px;
+    color: var(--gray);
+    font-style: italic;
+  }
+
+  /* MODAL */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    animation: modalFadeIn 0.2s ease;
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--dark);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    max-width: 520px;
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    animation: modalSlideUp 0.3s ease;
+  }
+
+  .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 24px 24px 0;
+    gap: 12px;
+  }
+
+  .modal-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 24px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--white);
+    line-height: 1.2;
+  }
+
+  .modal-subtitle {
+    font-size: 13px;
+    color: var(--orange);
+    font-weight: 600;
+    letter-spacing: 1px;
+    margin-top: 4px;
+  }
+
+  .modal-close {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--gray);
+    font-size: 20px;
+    width: 36px;
+    height: 36px;
+    border-radius: 4px;
+    cursor: pointer;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+
+  .modal-close:hover {
+    border-color: var(--orange);
+    color: var(--white);
+  }
+
+  .modal-body {
+    padding: 20px 24px 24px;
+  }
+
+  .modal-muscles {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+
+  .modal-muscle-tag {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 2px;
+    background: rgba(255,107,0,0.12);
+    color: var(--orange);
+    border: 1px solid rgba(255,107,0,0.25);
+  }
+
+  .modal-section-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin: 20px 0 10px;
+  }
+
+  .modal-steps {
+    list-style: none;
+    display: grid;
+    gap: 8px;
+  }
+
+  .modal-steps li {
+    display: flex;
+    gap: 12px;
+    font-size: 15px;
+    color: var(--light-gray);
+    line-height: 1.5;
+  }
+
+  .step-num {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: 18px;
+    color: var(--orange);
+    line-height: 1.3;
+    flex-shrink: 0;
+    width: 22px;
+    text-align: center;
+  }
+
+  .modal-warnings {
+    list-style: none;
+    display: grid;
+    gap: 6px;
+    margin-top: 8px;
+  }
+
+  .modal-warnings li {
+    font-size: 14px;
+    color: var(--red);
+    padding-left: 20px;
+    position: relative;
+  }
+
+  .modal-warnings li::before {
+    content: '!';
+    position: absolute;
+    left: 0;
+    font-weight: 700;
+    color: var(--red);
+    font-size: 14px;
+  }
+
+  .modal-video-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 20px;
+    padding: 10px 20px;
+    background: rgba(255,107,0,0.15);
+    border: 1px solid rgba(255,107,0,0.3);
+    border-radius: 4px;
+    color: var(--orange);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .modal-video-btn:hover {
+    background: var(--orange);
+    color: #000;
+  }
+
+  @keyframes modalFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes modalSlideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* PROGRESS TRACKER */
+  .tracker-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(42px, 1fr));
+    gap: 8px;
+    margin-top: 20px;
+  }
+
+  .tracker-cell {
+    aspect-ratio: 1;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--gray);
+    cursor: pointer;
+    transition: all 0.2s;
+    user-select: none;
+  }
+
+  .tracker-cell:hover { border-color: var(--orange); color: var(--orange); }
+
+  .tracker-cell.done {
+    background: var(--orange);
+    border-color: var(--orange);
+    color: #000;
+  }
+
+  .tracker-cell.rest-day {
+    background: rgba(136,136,136,0.08);
+    color: rgba(136,136,136,0.4);
+    cursor: default;
+    font-size: 11px;
+  }
+
+  .progress-bar-wrap {
+    background: var(--card);
+    border-radius: 3px;
+    height: 8px;
+    margin: 20px 0 8px;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--orange), var(--yellow));
+    border-radius: 3px;
+    transition: width 0.5s ease;
+  }
+
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    color: var(--gray);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+  }
+
+  /* RULES */
+  .rules-list {
+    list-style: none;
+    display: grid;
+    gap: 12px;
+  }
+
+  .rules-list li {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    padding: 16px 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+  }
+
+  .rule-num {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: 22px;
+    color: var(--orange);
+    line-height: 1;
+    flex-shrink: 0;
+    width: 28px;
+  }
+
+  .rule-text { font-size: 15px; color: var(--light-gray); }
+  .rule-text strong { color: var(--white); }
+
+  /* FOOD */
+  .food-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+
+  .food-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 20px;
+  }
+
+  .food-card h3 {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .food-card ul {
+    list-style: none;
+    display: grid;
+    gap: 6px;
+  }
+
+  .food-card ul li {
+    font-size: 14px;
+    color: var(--light-gray);
+    padding-left: 14px;
+    position: relative;
+  }
+
+  .food-card ul li::before {
+    content: '\2192';
+    position: absolute;
+    left: 0;
+    color: var(--orange);
+    font-size: 12px;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(8px); }
+  }
+
+  /* FOOTER */
+  .footer {
+    text-align: center;
+    padding: 50px 20px;
+    border-top: 1px solid var(--border);
+  }
+
+  .footer-title {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: clamp(28px, 6vw, 48px);
+    color: var(--orange);
+    margin-bottom: 12px;
+  }
+
+  .footer p {
+    color: var(--gray);
+    font-size: 15px;
+  }
+
+  /* WEEK CONTENT */
+  .week-content { display: none; }
+  .week-content.active { display: block; }
+
+  .week-intro {
+    background: linear-gradient(135deg, rgba(255,107,0,0.08), transparent);
+    border: 1px solid rgba(255,107,0,0.2);
+    border-radius: 4px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+    font-size: 15px;
+    color: var(--light-gray);
+    line-height: 1.6;
+  }
+
+  .week-intro strong { color: var(--orange); }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag">Sinu personaalne teekond algab täna</div>
+  <h1 class="hero-title">BEAST<span>MODE</span></h1>
+  <p class="hero-sub">12-nädalane jõusaali programm · 14-aastane · 108 kg</p>
+  <div class="hero-stats">
+    <div class="stat-box">
+      <div class="stat-number">12</div>
+      <div class="stat-label">nädalat</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-number">3×</div>
+      <div class="stat-label">nädalas</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-number">45'</div>
+      <div class="stat-label">treeningut</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-number">∞</div>
+      <div class="stat-label">potentsiaali</div>
+    </div>
+  </div>
+  <div class="scroll-hint">↓</div>
+</section>
+
+<!-- MOTIVATSIOON -->
+<section class="section">
+  <div class="section-label">Miks see töötab</div>
+  <h2 class="section-title">Sinu superjõud on<br>juba olemas</h2>
+
+  <div class="motiv-grid">
+    <div class="motiv-card">
+      <div class="motiv-icon">⚡</div>
+      <h3>108 kg = rohkem jõudu</h3>
+      <p>Suurem kehakaal tähendab, et su lihased on harjunud rohkem kandma. Õige treenimisega muutub see super eeliseks — tugevus tuleb kiiremini kui kergematel poistel.</p>
+    </div>
+    <div class="motiv-card">
+      <div class="motiv-icon">🧠</div>
+      <h3>14 on ideaalne vanus</h3>
+      <p>Sinu keha õpib praegu ülikiiresti. Lihased mäletavad liigutusi kogu eluks. Harjumused, mis sa nüüd lood, on vundament kogu tuleviku jaoks.</p>
+    </div>
+    <div class="motiv-card">
+      <div class="motiv-icon">🔥</div>
+      <h3>3 kuud muudab kõik</h3>
+      <p>12 nädalaga muutub sinu keha, mõtteviis ja enesekindlus. Teised märkavad. Sa ise tunned erinevust juba 4. nädalal — see tunne on sõltuvust tekitav.</p>
+    </div>
+    <div class="motiv-card">
+      <div class="motiv-icon">💪</div>
+      <h3>Ei pea olema täiuslik</h3>
+      <p>Ei pea trenni käima 7 päeva nädalas ega sööma ainult kanafilee'd. Kolm treeningut nädalas + normaalne söök = tulemused tulevad garanteeritult.</p>
+    </div>
+  </div>
+
+  <div class="quote-block">
+    <div class="quote-text">Tugevus ei tule saalitunnist. See tuleb hetkest, kui sa otsustasid — isegi kui oli raske — et lähed ikkagi.</div>
+    <div class="quote-author">— Beast Mode filosoofia</div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- PROGRAMM -->
+<section class="section">
+  <div class="section-label">12-nädalane programm</div>
+  <h2 class="section-title">Nädala kaupa<br>ülespoole</h2>
+
+  <div class="tab-bar">
+    <button class="tab-btn active" onclick="showPhase('p1')">📦 Nädal 1–4<br><small>Alus</small></button>
+    <button class="tab-btn" onclick="showPhase('p2')">🔥 Nädal 5–8<br><small>Jõud</small></button>
+    <button class="tab-btn" onclick="showPhase('p3')">⚡ Nädal 9–12<br><small>Beast Mode</small></button>
+  </div>
+
+  <!-- PHASE 1 -->
+  <div class="week-content active" id="p1">
+    <div class="week-intro">
+      <strong>Nädal 1–4 · ALUS:</strong> Esimesed neli nädalat on kõige olulisemad. Õpid tehnikat, harjutad kehaga liikumist ja lood harjumust. Ära koorma ennast liiga palju — <strong>tehnika on tähtsam kui raskus.</strong> Puhka seeriate vahel 60–90 sekundit.
+    </div>
+    <div class="workout-grid">
+
+      <div class="day-card" id="d1">
+        <div class="day-header" onclick="toggleDay('d1')">
+          <div class="day-left">
+            <div class="day-num">E</div>
+            <div class="day-info">
+              <h3>Ülakeha — Rind & Käed</h3>
+              <div class="day-type">Esmaspäev · ~45 min</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="day-badge badge-active">Treening</span>
+            <span class="chevron">▼</span>
+          </div>
+        </div>
+        <div class="exercise-table">
+          <table>
+            <thead><tr><th>Harjutus</th><th>Seeriad × Kordused</th><th>Puhkus</th><th>Nipp</th></tr></thead>
+            <tbody>
+              <tr><td class="ex-name" data-ex="soojendus">Soojendus (jalgratas / kõnd)</td><td class="ex-sets">1 × 8 min</td><td class="ex-rest">—</td><td class="ex-tip">Kerge tempo</td></tr>
+              <tr><td class="ex-name" data-ex="kaldpingi-surve">Kaldpingi surve hantlitega</td><td class="ex-sets">3 × 10</td><td class="ex-rest">90 sek</td><td class="ex-tip">Selg tihedalt vastu pinki</td></tr>
+              <tr><td class="ex-name" data-ex="kaabliga-rinnale-ristamine">Rinnale ristamine kaabliga</td><td class="ex-sets">3 × 12</td><td class="ex-rest">75 sek</td><td class="ex-tip">Pigista rinnalihaseid kokku</td></tr>
+              <tr><td class="ex-name" data-ex="biitsepsi-koverdus">Biitsepsi kõverdus hantlitega</td><td class="ex-sets">3 × 12</td><td class="ex-rest">60 sek</td><td class="ex-tip">Küünarliiges keha kõrval</td></tr>
+              <tr><td class="ex-name" data-ex="triitsepsi-surve-koiega">Triitsepsi surve köiega</td><td class="ex-sets">3 × 12</td><td class="ex-rest">60 sek</td><td class="ex-tip">Küünarliiges keha kõrval</td></tr>
+              <tr><td class="ex-name" data-ex="plank">Plank</td><td class="ex-sets">3 × 20 sek</td><td class="ex-rest">45 sek</td><td class="ex-tip">Kõht pingul, hinga rahulikult</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="day-card">
+        <div class="day-header rest">
+          <div class="day-left">
+            <div class="day-num" style="color:var(--gray)">T</div>
+            <div class="day-info">
+              <h3 style="color:var(--gray)">Aktiivne puhkus</h3>
+              <div class="day-type">Teisipäev · jalutuskäik / ujumine</div>
+            </div>
+          </div>
+          <span class="day-badge badge-rest">Puhkus</span>
+        </div>
+      </div>
+
+      <div class="day-card" id="d3">
+        <div class="day-header" onclick="toggleDay('d3')">
+          <div class="day-left">
+            <div class="day-num">K</div>
+            <div class="day-info">
+              <h3>Alakeha — Jalad & Tuharad</h3>
+              <div class="day-type">Kolmapäev · ~45 min</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="day-badge badge-active">Treening</span>
+            <span class="chevron">▼</span>
+          </div>
+        </div>
+        <div class="exercise-table">
+          <table>
+            <thead><tr><th>Harjutus</th><th>Seeriad × Kordused</th><th>Puhkus</th><th>Nipp</th></tr></thead>
+            <tbody>
+              <tr><td class="ex-name" data-ex="soojendus">Soojendus (elliptikal / kõnd)</td><td class="ex-sets">1 × 8 min</td><td class="ex-rest">—</td><td class="ex-tip">Kerge tempo</td></tr>
+              <tr><td class="ex-name" data-ex="jalapress">Jalapress</td><td class="ex-sets">4 × 12</td><td class="ex-rest">90 sek</td><td class="ex-tip">Põlved ei lähe sissepoole</td></tr>
+              <tr><td class="ex-name" data-ex="reie-tagaosa-koverdus">Reie tagaosa kõverdus</td><td class="ex-sets">3 × 12</td><td class="ex-rest">75 sek</td><td class="ex-tip">Aeglane tagasiliikumine</td></tr>
+              <tr><td class="ex-name" data-ex="saaretous-seistes">Sääretõus seistes</td><td class="ex-sets">3 × 15</td><td class="ex-rest">60 sek</td><td class="ex-tip">Üleval hoia sekundi</td></tr>
+              <tr><td class="ex-name" data-ex="jalgade-tostmine-lamades">Jalgade tõstmine lamades</td><td class="ex-sets">3 × 12</td><td class="ex-rest">60 sek</td><td class="ex-tip">Alaselg vastu maad</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="day-card">
+        <div class="day-header rest">
+          <div class="day-left">
+            <div class="day-num" style="color:var(--gray)">N</div>
+            <div class="day-info">
+              <h3 style="color:var(--gray)">Puhkepäev</h3>
+              <div class="day-type">Neljapäev · lihased taastuvad</div>
+            </div>
+          </div>
+          <span class="day-badge badge-rest">Puhkus</span>
+        </div>
+      </div>
+
+      <div class="day-card" id="d5">
+        <div class="day-header" onclick="toggleDay('d5')">
+          <div class="day-left">
+            <div class="day-num">R</div>
+            <div class="day-info">
+              <h3>Ülakeha — Selg & Õlad</h3>
+              <div class="day-type">Reede · ~45 min</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="day-badge badge-active">Treening</span>
+            <span class="chevron">▼</span>
+          </div>
+        </div>
+        <div class="exercise-table">
+          <table>
+            <thead><tr><th>Harjutus</th><th>Seeriad × Kordused</th><th>Puhkus</th><th>Nipp</th></tr></thead>
+            <tbody>
+              <tr><td class="ex-name" data-ex="soojendus">Soojendus</td><td class="ex-sets">1 × 8 min</td><td class="ex-rest">—</td><td class="ex-tip">Kerge elliptikal / jalgratas</td></tr>
+              <tr><td class="ex-name" data-ex="ulevalt-tomme">Ülevalt tõmme lati masinal</td><td class="ex-sets">4 × 10</td><td class="ex-rest">90 sek</td><td class="ex-tip">Tõmba rinnale, küünarliigese alla</td></tr>
+              <tr><td class="ex-name" data-ex="istudes-soudmine">Istudes sõudmine kaabliga</td><td class="ex-sets">3 × 12</td><td class="ex-rest">75 sek</td><td class="ex-tip">Abaluud lõpus kokku</td></tr>
+              <tr><td class="ex-name" data-ex="hantli-kulgtousted">Hantli külgtõsted</td><td class="ex-sets">3 × 12</td><td class="ex-rest">60 sek</td><td class="ex-tip">Kerge kaal, kontroll oluline</td></tr>
+              <tr><td class="ex-name" data-ex="olasurve-hantlitega">Õlasurve hantlitega</td><td class="ex-sets">3 × 10</td><td class="ex-rest">75 sek</td><td class="ex-tip">Ära lukusta küünarliigeid üles</td></tr>
+              <tr><td class="ex-name" data-ex="vene-keerd">Vene keerd</td><td class="ex-sets">3 × 12/pool</td><td class="ex-rest">45 sek</td><td class="ex-tip">Pööra aeglaselt</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="day-card">
+        <div class="day-header rest">
+          <div class="day-left">
+            <div class="day-num" style="color:var(--green)">L/P</div>
+            <div class="day-info">
+              <h3 style="color:var(--green)">Bonus kardio</h3>
+              <div class="day-type">Laupäev või pühapäev · vabatahtlik</div>
+            </div>
+          </div>
+          <span class="day-badge badge-cardio">Kardio</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PHASE 2 -->
+  <div class="week-content" id="p2">
+    <div class="week-intro">
+      <strong>Nädal 5–8 · JÕUD:</strong> Tehnika on nüüd tuttav. Tõstame raskusi — iga nädal lisad natuke juurde. Puhkeajad lühenevad veidi. <strong>Progressiivne ülekoormus</strong> on saladus: iga treeninguga natuke raskem = pidev kasv.
+    </div>
+    <div class="workout-grid">
+      <div class="day-card" id="p2d1">
+        <div class="day-header" onclick="toggleDay('p2d1')">
+          <div class="day-left">
+            <div class="day-num">E</div>
+            <div class="day-info">
+              <h3>Rind, Biitseps + Kõhulihased</h3>
+              <div class="day-type">Esmaspäev · ~50 min · raskemad kaalud</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="day-badge badge-active">Treening</span>
+            <span class="chevron">▼</span>
+          </div>
+        </div>
+        <div class="exercise-table">
+          <table>
+            <thead><tr><th>Harjutus</th><th>Seeriad × Kordused</th><th>Puhkus</th><th>Eesmärk</th></tr></thead>
+            <tbody>
+              <tr><td class="ex-name" data-ex="rinnalt-surve-hantlitega">Rinnalt surve hantlitega</td><td class="ex-sets">4 × 8</td><td class="ex-rest">90 sek</td><td class="ex-tip">+2,5 kg vs eelmine nädal</td></tr>
+              <tr><td class="ex-name" data-ex="kaldpingi-surve-kangiga">Kaldpingi surve kangiga</td><td class="ex-sets">4 × 8</td><td class="ex-rest">90 sek</td><td class="ex-tip">Tehnika enne raskust</td></tr>
+              <tr><td class="ex-name" data-ex="kaabliga-rinnale-ristamine">Rinnale ristamine kaabliga</td><td class="ex-sets">3 × 12</td><td class="ex-rest">60 sek</td><td class="ex-tip">Pigista rind kokku</td></tr>
+              <tr><td class="ex-name" data-ex="biitsepsi-koverdus-kangiga">Biitsepsi kõverdus kangiga</td><td class="ex-sets">4 × 10</td><td class="ex-rest">75 sek</td><td class="ex-tip">Täielik liikumisulatus</td></tr>
+              <tr><td class="ex-name" data-ex="plank-ebastabiilne">Plank ebastabiilsel alusel</td><td class="ex-sets">3 × 30 sek</td><td class="ex-rest">45 sek</td><td class="ex-tip">Suurenda aega iga nädalaga</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="day-card">
+        <div class="day-header rest">
+          <div class="day-left">
+            <div class="day-num" style="color:var(--gray)">T</div>
+            <div class="day-info"><h3 style="color:var(--gray)">Puhkus / jalutuskäik</h3><div class="day-type">Teisipäev</div></div>
+          </div>
+          <span class="day-badge badge-rest">Puhkus</span>
+        </div>
+      </div>
+      <div class="day-card" id="p2d3">
+        <div class="day-header" onclick="toggleDay('p2d3')">
+          <div class="day-left">
+            <div class="day-num">K</div>
+            <div class="day-info">
+              <h3>Jalad — Küki fookus</h3>
+              <div class="day-type">Kolmapäev · ~55 min</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="day-badge badge-active">Treening</span>
+            <span class="chevron">▼</span>
+          </div>
+        </div>
+        <div class="exercise-table">
+          <table>
+            <thead><tr><th>Harjutus</th><th>Seeriad × Kordused</th><th>Puhkus</th><th>Eesmärk</th></tr></thead>
+            <tbody>
+              <tr><td class="ex-name" data-ex="pokaal-kukk">Pokaal-kükk hantliga</td><td class="ex-sets">4 × 10</td><td class="ex-rest">90 sek</td><td class="ex-tip">Rind üleval, põlved varba suunas</td></tr>
+              <tr><td class="ex-name" data-ex="jalapress">Jalapress</td><td class="ex-sets">4 × 10</td><td class="ex-rest">90 sek</td><td class="ex-tip">+5 kg vs eelmine faas</td></tr>
+              <tr><td class="ex-name" data-ex="reie-tagaosa-koverdus">Reie tagaosa kõverdus</td><td class="ex-sets">3 × 12</td><td class="ex-rest">60 sek</td><td class="ex-tip">Mõlemad jalad võrdselt</td></tr>
+              <tr><td class="ex-name" data-ex="uhe-jala-press">Ühe jala press</td><td class="ex-sets">3 × 10/jalg</td><td class="ex-rest">60 sek</td><td class="ex-tip">Tasakaal ja sümmeetria</td></tr>
+              <tr><td class="ex-name" data-ex="saaretous-istudes">Sääretõus istudes</td><td class="ex-sets">4 × 15</td><td class="ex-rest">45 sek</td><td class="ex-tip">Aeglane laskumine</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="day-card">
+        <div class="day-header rest">
+          <div class="day-left">
+            <div class="day-num" style="color:var(--gray)">N</div>
+            <div class="day-info"><h3 style="color:var(--gray)">Puhkepäev</h3><div class="day-type">Neljapäev</div></div>
+          </div>
+          <span class="day-badge badge-rest">Puhkus</span>
+        </div>
+      </div>
+      <div class="day-card" id="p2d5">
+        <div class="day-header" onclick="toggleDay('p2d5')">
+          <div class="day-left">
+            <div class="day-num">R</div>
+            <div class="day-info">
+              <h3>Selg, Õlad + Triitseps</h3>
+              <div class="day-type">Reede · ~50 min</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="day-badge badge-active">Treening</span>
+            <span class="chevron">▼</span>
+          </div>
+        </div>
+        <div class="exercise-table">
+          <table>
+            <thead><tr><th>Harjutus</th><th>Seeriad × Kordused</th><th>Puhkus</th><th>Eesmärk</th></tr></thead>
+            <tbody>
+              <tr><td class="ex-name" data-ex="ulevalt-tomme">Ülevalt tõmme laia haardega</td><td class="ex-sets">4 × 8</td><td class="ex-rest">90 sek</td><td class="ex-tip">Laiem haare, sügav tõmme</td></tr>
+              <tr><td class="ex-name" data-ex="t-kangi-soudmine">T-kangi sõudmine</td><td class="ex-sets">4 × 10</td><td class="ex-rest">90 sek</td><td class="ex-tip">Alaselg sirgena</td></tr>
+              <tr><td class="ex-name" data-ex="olasurve-hantlitega">Õlasurve hantlitega</td><td class="ex-sets">4 × 10</td><td class="ex-rest">75 sek</td><td class="ex-tip">Kontrollitud liigutus</td></tr>
+              <tr><td class="ex-name" data-ex="triitsepsi-surve-koiega">Triitsepsi surve köiega</td><td class="ex-sets">3 × 12</td><td class="ex-rest">60 sek</td><td class="ex-tip">Küünarliigese fikseeritud</td></tr>
+              <tr><td class="ex-name" data-ex="hantli-kulgtousted">Hantli külgtõsted</td><td class="ex-sets">3 × 15</td><td class="ex-rest">45 sek</td><td class="ex-tip">Kergem kaal, täpsus</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PHASE 3 -->
+  <div class="week-content" id="p3">
+    <div class="week-intro">
+      <strong>Nädal 9–12 · BEAST MODE:</strong> Sa oled läbinud 8 nädalat. Nüüd on aeg näidata mida sa suudad. Supersetid (kaks harjutust järjest ilma puhkuseta), lühemad puhkepausid, suuremad raskused. <strong>See on kus tõeline muutus toimub.</strong>
+    </div>
+    <div class="workout-grid">
+      <div class="day-card" id="p3d1">
+        <div class="day-header" onclick="toggleDay('p3d1')">
+          <div class="day-left">
+            <div class="day-num">E</div>
+            <div class="day-info">
+              <h3>Surumispäev — Supersetid</h3>
+              <div class="day-type">Esmaspäev · ~55 min · kõrge intensiivsus</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="day-badge badge-active">Treening</span>
+            <span class="chevron">▼</span>
+          </div>
+        </div>
+        <div class="exercise-table">
+          <table>
+            <thead><tr><th>Harjutus</th><th>Seeriad × Kordused</th><th>Puhkus</th><th>Märkus</th></tr></thead>
+            <tbody>
+              <tr><td class="ex-name" data-ex="kaldpingi-surve">⚡ A1: Kaldpingi surve hantlitega</td><td class="ex-sets">4 × 8</td><td class="ex-rest">0 sek</td><td class="ex-tip">Kohe järgmine</td></tr>
+              <tr><td class="ex-name" data-ex="kitsas-toenglamang">⚡ A2: Kitsas toenglamang</td><td class="ex-sets">4 × 12</td><td class="ex-rest">90 sek</td><td class="ex-tip">Puhkus pärast paari</td></tr>
+              <tr><td class="ex-name" data-ex="olasurve-hantlitega">⚡ B1: Õlasurve hantlitega</td><td class="ex-sets">4 × 10</td><td class="ex-rest">0 sek</td><td class="ex-tip">Kohe järgmine</td></tr>
+              <tr><td class="ex-name" data-ex="hantli-kulgtousted">⚡ B2: Hantli külgtõsted</td><td class="ex-sets">4 × 15</td><td class="ex-rest">75 sek</td><td class="ex-tip">Puhkus pärast paari</td></tr>
+              <tr><td class="ex-name" data-ex="triitsepsi-surve-koiega">Triitsepsi surve köiega</td><td class="ex-sets">3 × 15</td><td class="ex-rest">60 sek</td><td class="ex-tip">Finišilöök triitsepsile</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="day-card">
+        <div class="day-header rest">
+          <div class="day-left">
+            <div class="day-num" style="color:var(--gray)">T</div>
+            <div class="day-info"><h3 style="color:var(--gray)">Aktiivne taastumine</h3><div class="day-type">Kerge kardio 20 min / venitused</div></div>
+          </div>
+          <span class="day-badge badge-rest">Puhkus</span>
+        </div>
+      </div>
+      <div class="day-card" id="p3d3">
+        <div class="day-header" onclick="toggleDay('p3d3')">
+          <div class="day-left">
+            <div class="day-num">K</div>
+            <div class="day-info">
+              <h3>Jalapäev — Täielik koormus</h3>
+              <div class="day-type">Kolmapäev · ~55 min · maksimum koormus</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="day-badge badge-active">Treening</span>
+            <span class="chevron">▼</span>
+          </div>
+        </div>
+        <div class="exercise-table">
+          <table>
+            <thead><tr><th>Harjutus</th><th>Seeriad × Kordused</th><th>Puhkus</th><th>Märkus</th></tr></thead>
+            <tbody>
+              <tr><td class="ex-name" data-ex="pokaal-kukk">Sügav pokaal-kükk</td><td class="ex-sets">5 × 8</td><td class="ex-rest">90 sek</td><td class="ex-tip">Max raskus hea tehnikaga</td></tr>
+              <tr><td class="ex-name" data-ex="jalapress">Jalapress</td><td class="ex-sets">4 × 10</td><td class="ex-rest">90 sek</td><td class="ex-tip">Maksimaalne kaal</td></tr>
+              <tr><td class="ex-name" data-ex="reie-superset">⚡ Reie tagaosa kõverdus + Reie esiosa sirutus</td><td class="ex-sets">3 × 12+12</td><td class="ex-rest">90 sek</td><td class="ex-tip">Kaks harjutust järjest</td></tr>
+              <tr><td class="ex-name" data-ex="valjaasted">Väljaasted hantlitega</td><td class="ex-sets">3 × 10/jalg</td><td class="ex-rest">60 sek</td><td class="ex-tip">Põlv ei puuduta maad</td></tr>
+              <tr><td class="ex-name" data-ex="saaretous-huppega">Sääretõus hüppega</td><td class="ex-sets">3 × 20</td><td class="ex-rest">45 sek</td><td class="ex-tip">Plahvatuslik!</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="day-card">
+        <div class="day-header rest">
+          <div class="day-left">
+            <div class="day-num" style="color:var(--gray)">N</div>
+            <div class="day-info"><h3 style="color:var(--gray)">Puhkepäev</h3><div class="day-type">Neljapäev</div></div>
+          </div>
+          <span class="day-badge badge-rest">Puhkus</span>
+        </div>
+      </div>
+      <div class="day-card" id="p3d5">
+        <div class="day-header" onclick="toggleDay('p3d5')">
+          <div class="day-left">
+            <div class="day-num">R</div>
+            <div class="day-info">
+              <h3>Tõmbepäev — Selg & Biitseps</h3>
+              <div class="day-type">Reede · ~55 min · Beast finisher</div>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <span class="day-badge badge-active">Treening</span>
+            <span class="chevron">▼</span>
+          </div>
+        </div>
+        <div class="exercise-table">
+          <table>
+            <thead><tr><th>Harjutus</th><th>Seeriad × Kordused</th><th>Puhkus</th><th>Märkus</th></tr></thead>
+            <tbody>
+              <tr><td class="ex-name" data-ex="ulevalt-tomme">Ülevalt tõmme laia haardega</td><td class="ex-sets">5 × 8</td><td class="ex-rest">90 sek</td><td class="ex-tip">Kõige raskemat mida jaksad</td></tr>
+              <tr><td class="ex-name" data-ex="istudes-soudmine">Istudes sõudmine kaabliga</td><td class="ex-sets">4 × 10</td><td class="ex-rest">75 sek</td><td class="ex-tip">Abaluud kokku</td></tr>
+              <tr><td class="ex-name" data-ex="biitsepsi-superset">⚡ Biitsepsi kõverdus + Haamer-kõverdus</td><td class="ex-sets">3 × 10+10</td><td class="ex-rest">90 sek</td><td class="ex-tip">Põleta biitseps täielikult</td></tr>
+              <tr><td class="ex-name" data-ex="selja-sirutus">Selja sirutus (hüperekstensioon)</td><td class="ex-sets">3 × 15</td><td class="ex-rest">60 sek</td><td class="ex-tip">Alaselja tugevdamine</td></tr>
+              <tr><td class="ex-name" data-ex="plank">FINISHER: Plank maksimaalne aeg</td><td class="ex-sets">3 × max</td><td class="ex-rest">60 sek</td><td class="ex-tip">Võitle selle 30 lisasekundiga!</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- PROGRESS TRACKER -->
+<section class="section">
+  <div class="section-label">Sinu progress</div>
+  <h2 class="section-title">Pane linnuke<br>iga treeningu järel</h2>
+
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="progressBar" style="width:0%"></div>
+  </div>
+  <div class="progress-label">
+    <span id="progressText">0 / 36 treeningut tehtud</span>
+    <span id="progressPct">0%</span>
+  </div>
+
+  <div class="tracker-grid" id="trackerGrid"></div>
+</section>
+
+<hr class="divider">
+
+<!-- REEGLID -->
+<section class="section">
+  <div class="section-label">Kuldreeglid</div>
+  <h2 class="section-title">See mida<br>Beast Mode eeldab</h2>
+
+  <ul class="rules-list">
+    <li>
+      <div class="rule-num">01</div>
+      <div class="rule-text"><strong>Tehnika enne raskust.</strong> Parem 10 kg õige liigutusega kui 30 kg valesti. Vigastus kaotab mitu nädalat — hea tehnika hoiab sind mängus.</div>
+    </li>
+    <li>
+      <div class="rule-num">02</div>
+      <div class="rule-text"><strong>Progressiivne ülekoormus.</strong> Iga nädal proovi lisada kas 1–2 kordust või 2,5 kg. See väike lisand on saladus, miks tulemused tulevad.</div>
+    </li>
+    <li>
+      <div class="rule-num">03</div>
+      <div class="rule-text"><strong>Und 8–9 tundi.</strong> Lihased ei kasva trennis — need kasvavad UNE ajal. Kell 22–23 voodi on sama oluline kui jõusaal.</div>
+    </li>
+    <li>
+      <div class="rule-num">04</div>
+      <div class="rule-text"><strong>Joo vett piisavalt.</strong> 2–3 liitrit päevas. Trenni ajal joo iga 15 minuti järel. Dehüdratsioon tapab jõudluse.</div>
+    </li>
+    <li>
+      <div class="rule-num">05</div>
+      <div class="rule-text"><strong>Ära võrdle ennast teistega.</strong> Sa ei tea kellegi teise teekonda. Võrdle ennast ainult iseenda eilse versiooniga. Kas täna oli parem? Siis võitsid.</div>
+    </li>
+    <li>
+      <div class="rule-num">06</div>
+      <div class="rule-text"><strong>Halvad päevad on osa plaanist.</strong> Kui energia on null — mine ikkagi. Isegi poolik treening on parem kui null. Järjekindlus > täiuslikkus.</div>
+    </li>
+  </ul>
+</section>
+
+<hr class="divider">
+
+<!-- TOIT -->
+<section class="section">
+  <div class="section-label">Toit kui kütus</div>
+  <h2 class="section-title">Söö nagu<br>atleet, ära dieedita</h2>
+
+  <div class="food-grid">
+    <div class="food-card">
+      <h3>🥩 Valk (ehitusmaterjal)</h3>
+      <ul>
+        <li>Kana, kalkun, lõhe</li>
+        <li>Munad (hommikul 2–4)</li>
+        <li>Kodujuust / jogurt</li>
+        <li>Läätsesupp, oad</li>
+        <li>Eesmärk: iga söögikord sisaldab valku</li>
+      </ul>
+    </div>
+    <div class="food-card">
+      <h3>⚡ Süsivesikud (energia)</h3>
+      <ul>
+        <li>Kaerahelbed hommikul</li>
+        <li>Kartul, riis, pasta</li>
+        <li>Täisteraleib</li>
+        <li>Banaan enne treeningut</li>
+        <li>Ära väldi — need on kütus</li>
+      </ul>
+    </div>
+    <div class="food-card">
+      <h3>🥑 Rasvad (hormoonid)</h3>
+      <ul>
+        <li>Pähklid, avokaado</li>
+        <li>Oliiviõli salatis</li>
+        <li>Rasvane kala kord nädalas</li>
+        <li>Ei pea kartma rasva</li>
+        <li>Kasulikud rasvad toetavad kasvu</li>
+      </ul>
+    </div>
+    <div class="food-card">
+      <h3>⛔ Väldi (mürk tulemustele)</h3>
+      <ul>
+        <li>Energiajoogid (alla 18 ei soovita)</li>
+        <li>Kiirtoit igapäevaselt</li>
+        <li>Liiga palju maiustusi</li>
+        <li>Üle 2x nädalas krõpsud / friikad</li>
+        <li>Vahel maiustamine on OK</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="quote-block" style="margin-top:30px">
+    <div class="quote-text">Sa ei pea ideaalselt sööma. Lihtsalt söö rohkem päris toitu kui rämpsu. 80/20 reegel — 80% ajast hästi, 20% lõdvalt.</div>
+    <div class="quote-author">— Beast Mode toitumisfilosoofia</div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- FOOTER -->
+<div class="footer">
+  <div class="footer-title">OLED ALUSTANUD.</div>
+  <p style="font-size:18px; color:var(--light-gray); max-width:500px; margin:0 auto; line-height:1.6">
+    12 nädala pärast vaatad tagasi ja ei usu, kui palju muutus. <br>Mitte ainult keha — ka see, kes sa oled.
+  </p>
+  <div style="margin-top:30px; font-family:'Barlow Condensed', sans-serif; font-size:22px; font-weight:700; color:var(--orange); letter-spacing:3px; text-transform:uppercase">
+    BEAST MODE AKTIVEERITUD 🔥
+  </div>
+  <p style="margin-top:16px; font-size:13px; color:var(--gray)">
+    Konsulteeri treeneriga tehnika õppimiseks · Kahtluse korral küsi spetsialistilt
+  </p>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="exModal">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title" id="modalTitle"></div>
+        <div class="modal-subtitle" id="modalSubtitle"></div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-muscles" id="modalMuscles"></div>
+      <div class="modal-section-title">Kuidas teha</div>
+      <ol class="modal-steps" id="modalSteps"></ol>
+      <div class="modal-section-title" id="modalWarningsTitle" style="color:var(--red)">Levinud vead</div>
+      <ul class="modal-warnings" id="modalWarnings"></ul>
+      <a class="modal-video-btn" id="modalVideoBtn" href="#" target="_blank" rel="noopener">▶ Vaata videot (YouTube)</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ==================== EXERCISE DATABASE ====================
+  const exercises = {
+    'soojendus': {
+      name: 'Soojendus',
+      english: 'Warm up cardio',
+      muscles: ['Kogu keha'],
+      steps: [
+        'Vali masin: jalgratas, elliptikal või jooksurada.',
+        'Seadista kerge vastupanu — hingamine peaks olema kergelt kiirenenud.',
+        'Sõida / kõnni 8 minutit ühtlases tempos.',
+        'Eesmärk: keha soojeneb, süda lööb kiiremini, lihased valmis tööks.'
+      ],
+      warnings: [
+        'Ära jäta soojendust vahele — külmade lihastega trenni tegemine tekitab vigastusi.',
+        'See pole kardiotreening — tempo peab olema KERGE.'
+      ],
+      search: 'gym warm up before weights'
+    },
+    'kaldpingi-surve': {
+      name: 'Kaldpingi surve hantlitega',
+      english: 'Incline Dumbbell Press',
+      muscles: ['Ülemine rinnalihas', 'Eesmine õlalihas', 'Triitseps'],
+      steps: [
+        'Seadista pink umbes 30–45° nurga alla (mitte liiga püsti).',
+        'Istu pingile, hantlid põlvedel. Lase selg vastu pinki, jalad kindlalt maal.',
+        'Tõsta hantlid õlgade kohale, peopesad ette suunatud.',
+        'Lase hantlid aeglaselt alla, kuni need on rinna kõrgusel. Küünarliigese nurk ~90°.',
+        'Suru hantlid jõuliselt üles tagasi, aga ära lükka küünarliigeid lukku.'
+      ],
+      warnings: [
+        'Ära kaarda selga pingist lahti — alaselg peab vastu pinki jääma.',
+        'Ära lase hantleid liiga madalale — õlg võib üle venida.',
+        'Raskus peab olema selline, et viimane 2 kordust on rasked, aga tehnika püsib.'
+      ],
+      search: 'incline dumbbell press tutorial'
+    },
+    'kaabliga-rinnale-ristamine': {
+      name: 'Rinnale ristamine kaabliga',
+      english: 'Cable Crossover / Cable Fly',
+      muscles: ['Rinnalihas', 'Eesmine õlalihas'],
+      steps: [
+        'Seisa kahe kaablimasina vahel. Käepidemed ülemiselt tasemelt.',
+        'Astu samm ette, kerge ettekaldumine.',
+        'Käed algavad laialt üleval — tunned venitust rinnas.',
+        'Tõmba käed kaarekujulise liigutusega ette kokku, pea kõrgusele.',
+        'Pigista rinnalihased ülaasendis tugevalt kokku (1 sekund).',
+        'Lase aeglaselt tagasi algasendisse.'
+      ],
+      warnings: [
+        'Ära painuta küünarliigeid trenni ajal — kerge painde nurk ja hoia seda.',
+        'Ära kasuta hoogu — liigutus peab olema kontrollitud.',
+        'Tunne venitust rinnas, mitte valu õlgades.'
+      ],
+      search: 'cable crossover chest exercise tutorial'
+    },
+    'biitsepsi-koverdus': {
+      name: 'Biitsepsi kõverdus hantlitega',
+      english: 'Dumbbell Bicep Curl',
+      muscles: ['Biitseps', 'Küünarvarre lihased'],
+      steps: [
+        'Seisa sirge seljaga, jalad õlgade laiuselt. Hantlid kätes, käed all.',
+        'Peopesad suunatud ette.',
+        'Kõverda hantlid üles, liigutades AINULT küünarvart. Õlavars ei liigu!',
+        'Pigista biitseps ülaasendis (1 sekund).',
+        'Lase AEGLASELT alla tagasi. Aeglane allatulek on sama oluline kui ülestulek.'
+      ],
+      warnings: [
+        'Ära kiiguta keha — kui pead hoogu võtma, on kaal liiga raske.',
+        'Küünarliiges peab jääma keha kõrvale, mitte liikuma ette.',
+        'Ära lase kätt päris sirgeks alla — hoia kerget pinget.'
+      ],
+      search: 'dumbbell bicep curl proper form'
+    },
+    'triitsepsi-surve-koiega': {
+      name: 'Triitsepsi surve köiega',
+      english: 'Tricep Rope Pushdown',
+      muscles: ['Triitseps'],
+      steps: [
+        'Seisa kaablimasina ees, köieots kinnitatud ülemisele kaablile.',
+        'Haara köis mõlema käega, peopesad vastakuti.',
+        'Küünarliigese hoia keha kõrval — need EI TOHI liikuda.',
+        'Suru köis alla, sirutades käed ja tõmmates köieotsi lõpus kõrvale.',
+        'Lase aeglaselt tagasi üles, kuni küünarliigese nurk on ~90°.'
+      ],
+      warnings: [
+        'Ära lase küünarliigestel keha ette tulla — kogu liikumine toimub küünarvarres.',
+        'Ära kaldu ette — seisa sirgelt.',
+        'Köieotste laiali tõmbamine alaasendis aktiveerib triitsepsi maksimaalselt.'
+      ],
+      search: 'tricep rope pushdown tutorial'
+    },
+    'plank': {
+      name: 'Plank',
+      english: 'Plank',
+      muscles: ['Kõhulihased', 'Alaselja lihased', 'Õlad'],
+      steps: [
+        'Mine maha küünartugile — küünarliigese otse õlgade all.',
+        'Jalad sirgelt taga, varbad maas. Keha on sirge nagu laud.',
+        'Pinguta kõhulihased — kujutle, et keegi tahab su kõhtu lüüa.',
+        'Hinga rahulikult. Ära hoia hinge kinni!',
+        'Hoia asendit nõutud aja (20 sek, 30 sek jne).'
+      ],
+      warnings: [
+        'Puus ei tohi vajuda alla — see koormab alaselga.',
+        'Puus ei tohi olla liiga kõrgel — see teeb harjutuse liiga lihtsaks.',
+        'Kui värisema hakkad, on normaalne — lihased töötavad!'
+      ],
+      search: 'plank exercise correct form beginner'
+    },
+    'jalapress': {
+      name: 'Jalapress',
+      english: 'Leg Press',
+      muscles: ['Reie nelipealihased', 'Tuharalihased', 'Reie tagaosa'],
+      steps: [
+        'Istu jalapressimasinasse, selg tihedalt vastu seljatugi.',
+        'Aseta jalad platvormi keskele, õlgade laiuselt.',
+        'Vabasta lukustus ja lase platvorm aeglaselt rinna poole.',
+        'Lase alla, kuni põlved on ~90° nurga all. Alaselg peab vastu tugi jääma!',
+        'Suru platvorm tagasi üles, aga ÄRA siruta põlvi päris lukku.'
+      ],
+      warnings: [
+        'Põlved ei tohi minna sissepoole — hoia neid varba suunas.',
+        'Alaselg ei tohi pingist lahti tulla — see tähendab liiga sügavat liikumist.',
+        'Ära siruta jalgu päris lukku — see koormab liigeseid.'
+      ],
+      search: 'leg press machine proper form'
+    },
+    'reie-tagaosa-koverdus': {
+      name: 'Reie tagaosa kõverdus',
+      english: 'Lying Leg Curl',
+      muscles: ['Reie tagaosa lihased'],
+      steps: [
+        'Heida kõhuli masina peale. Polster jääb vastu kannakooti / Achilleuse kõõlust.',
+        'Haara käepidemetest kinni.',
+        'Kõverda jalad üles, tuues kannad tuharate poole.',
+        'Pigista ülaasendis (1 sekund).',
+        'Lase AEGLASELT alla tagasi — aeglane laskumine on oluline!'
+      ],
+      warnings: [
+        'Ära tõsta puusa pingist — keha jääb paigale.',
+        'Ära kasuta hoogu — kontrollitud liikumine.',
+        'Kui polster on liiga kõrgel, koormad sääremarjat rohkem kui reie tagaosa.'
+      ],
+      search: 'lying leg curl machine tutorial'
+    },
+    'saaretous-seistes': {
+      name: 'Sääretõus seistes',
+      english: 'Standing Calf Raise',
+      muscles: ['Sääremarjad'],
+      steps: [
+        'Seisa trepi servale või sääretõusu masinale — kannad ulatuvad üle serva.',
+        'Tõuse varvastele nii kõrgele kui võimalik.',
+        'Hoia ülaasendis 1–2 sekundit — tunne pingutust sääremarjas.',
+        'Lase AEGLASELT alla, kuni kannad on servast allpool — tunne venitust.',
+        'Korda.'
+      ],
+      warnings: [
+        'Ära hüppa — liigutus peab olema aeglane ja kontrollitud.',
+        'Ära painuta põlvi — jalad on (peaaegu) sirged kogu harjutuse ajal.',
+        'Täielik liikumisulatus: kõrgele üles, sügavale alla.'
+      ],
+      search: 'standing calf raise tutorial'
+    },
+    'jalgade-tostmine-lamades': {
+      name: 'Jalgade tõstmine lamades',
+      english: 'Lying Leg Raise',
+      muscles: ['Alumised kõhulihased', 'Puusapainutajad'],
+      steps: [
+        'Heida selili pingile või matile. Käed keha kõrval (või pingi serva all).',
+        'Jalad koos ja (peaaegu) sirged.',
+        'Tõsta jalad üles ~90° nurga alla, liigutades puusast.',
+        'Lase AEGLASELT alla tagasi, aga ÄRA lase jalgadel maad puutuda!',
+        'Hoia alaselg kogu aeg vastu maad — see on kõige olulisem.'
+      ],
+      warnings: [
+        'Kui alaselg tõuseb maast lahti, teed liigutust valesti — tõsta jalad vähem kõrgele.',
+        'Ära lase jalgu kukkuda — kontrollitud laskumine.',
+        'Kui liiga raske, painuta põlvi kergelt.'
+      ],
+      search: 'lying leg raise abs exercise tutorial'
+    },
+    'ulevalt-tomme': {
+      name: 'Ülevalt tõmme lati masinal',
+      english: 'Lat Pulldown',
+      muscles: ['Laiselglihas', 'Biitseps', 'Romblihased'],
+      steps: [
+        'Istu masina alla, jalad polstri all fikseeritud.',
+        'Haara kangist laias haardes — käed laiemalt kui õlad.',
+        'Tõmba kang RINNALE (mitte kuklale!), küünarliigese suunatud alla.',
+        'Pigista abaluud ülaasendis kokku (1 sekund).',
+        'Lase kang aeglaselt tagasi üles, tundes venitust seljalihastes.'
+      ],
+      warnings: [
+        'Ära tõmba kuklale — see koormab õlaliigest valesti.',
+        'Ära kaldu liiga palju tahapoole — kerge kaldu on OK.',
+        'Ära kasuta hoogu — kui pead kõikuma, on kaal liiga raske.'
+      ],
+      search: 'lat pulldown proper form tutorial'
+    },
+    'istudes-soudmine': {
+      name: 'Istudes sõudmine kaabliga',
+      english: 'Seated Cable Row',
+      muscles: ['Laiselglihas', 'Romblihased', 'Trapetslihas', 'Biitseps'],
+      steps: [
+        'Istu masina ette, jalad toetavad vastu platvormi, põlved kergelt kõverdatud.',
+        'Haara käepidemest — selg sirge, rind ette.',
+        'Tõmba käepide kõhu poole, küünarliigese liiguvad keha kõrvalt tahapoole.',
+        'Pigista abaluud lõpus kokku — kujutle, et pigitad pliiatsit abaluude vahel.',
+        'Lase aeglaselt tagasi, aga ÄRA lase seljal ümarduda.'
+      ],
+      warnings: [
+        'Selg peab jääma sirgeks — ära kiigu edasi-tagasi.',
+        'Ära tõmba ainult kätega — mõtle sellele, et küünarliigese lähevad tahapoole.',
+        'Liigne hoogu kasutamine vähendab seljatööd ja suurendab vigasturiski.'
+      ],
+      search: 'seated cable row tutorial'
+    },
+    'hantli-kulgtousted': {
+      name: 'Hantli külgtõsted',
+      english: 'Dumbbell Lateral Raise',
+      muscles: ['Keskmine õlalihas'],
+      steps: [
+        'Seisa sirgelt, hantlid kätes keha kõrval.',
+        'Tõsta käed KÜLGEDELE, kuni käed on õlgade kõrgusel.',
+        'Küünarliigese on kergelt kõverdatud — nagu valaksid kannust vett.',
+        'Hoia ülaasendis hetkeks.',
+        'Lase AEGLASELT alla tagasi.'
+      ],
+      warnings: [
+        'Ära tõsta õlgadest kõrgemale — see koormab õlaliigest valesti.',
+        'Ära kasuta hoogu — kui keha kõigub, võta kergem kaal.',
+        'Siin on tehnika palju olulisem kui raskus! Alusta kergelt.'
+      ],
+      search: 'lateral raise dumbbell proper form'
+    },
+    'olasurve-hantlitega': {
+      name: 'Õlasurve hantlitega',
+      english: 'Dumbbell Shoulder Press',
+      muscles: ['Eesmine ja keskmine õlalihas', 'Triitseps'],
+      steps: [
+        'Istu pingile (seljatugiga), hantlid õlgade kõrgusel, peopesad ette.',
+        'Suru hantlid üles pea kohale.',
+        'Ära löö hantleid kokku — hoia neid õlgade laiuselt.',
+        'Lase aeglaselt alla tagasi õlgade kõrgusele.',
+        'Ära siruta küünarliigeid täiesti lukku.'
+      ],
+      warnings: [
+        'Ära kaarda selga — hoia tugevat kõhtu ja seljatugi toetab.',
+        'Ära lase hantlitel liiga madalale vajuda — see ülekoormab õlaliigest.',
+        'Kui üks käsi on nõrgem, alusta nõrgema käe poolelt.'
+      ],
+      search: 'seated dumbbell shoulder press tutorial'
+    },
+    'vene-keerd': {
+      name: 'Vene keerd',
+      english: 'Russian Twist',
+      muscles: ['Külgmised kõhulihased', 'Sirged kõhulihased'],
+      steps: [
+        'Istu maha, põlved kõverdatud, jalad maas (või õhus raskemaks).',
+        'Kaldu kergelt tahapoole — kõhulihased on pingul.',
+        'Käed ees koos (või hoia hantlit / meditsiinipalli).',
+        'Pööra ülakeha paremale, puudutades kätega maad.',
+        'Pööra vasakule. See on 1 kordus (mõlemale poole).'
+      ],
+      warnings: [
+        'Pööra AEGLASELT — see ei ole kiiruse harjutus.',
+        'Liigutus tuleb ülakehast, mitte ainult kätega vehkimisest.',
+        'Ära vajuta lõuga rinnale — vaata ette.'
+      ],
+      search: 'russian twist exercise proper form'
+    },
+    'rinnalt-surve-hantlitega': {
+      name: 'Rinnalt surve hantlitega',
+      english: 'Flat Dumbbell Press',
+      muscles: ['Rinnalihas', 'Eesmine õlalihas', 'Triitseps'],
+      steps: [
+        'Heida tasasele pingile selili, jalad kindlalt maal.',
+        'Hantlid õlgade kohal, peopesad ette.',
+        'Lase hantlid aeglaselt alla rinna kõrgusele. Küünarliigese ~90°.',
+        'Suru jõuliselt üles tagasi.',
+        'Ära löö hantleid kokku ülaasendis.'
+      ],
+      warnings: [
+        'Alaselg ei tohi pingist lahti tulla — kerge loomulik kaar on OK.',
+        'Ära lase hantleid liiga kiiresti kukkuda — kontrollitud laskumine.',
+        'Kui viimane kordus on liiga raske, lase hantlid keha kõrvale maha, mitte üle pea.'
+      ],
+      search: 'flat dumbbell bench press tutorial'
+    },
+    'kaldpingi-surve-kangiga': {
+      name: 'Kaldpingi surve kangiga',
+      english: 'Incline Barbell Press',
+      muscles: ['Ülemine rinnalihas', 'Eesmine õlalihas', 'Triitseps'],
+      steps: [
+        'Seadista pink 30–45° nurga alla.',
+        'Heida selili, jalad maal. Haara kangist õlgadest laiemalt.',
+        'Tõsta kang raamilt, hoia rinna kohal.',
+        'Lase kang aeglaselt alla ülemisele rinnale.',
+        'Suru kang tagasi üles, küünarliigest päris lukku surumata.'
+      ],
+      warnings: [
+        'ALATI kasuta julgestusraami — eriti algajana.',
+        'Ära põrgata kangi rinnalt — puudutus on OK, põrgatamine vigastab.',
+        'Kui kangi pole saadaval, kasuta Smithi masinat algajana.'
+      ],
+      search: 'incline barbell bench press tutorial'
+    },
+    'biitsepsi-koverdus-kangiga': {
+      name: 'Biitsepsi kõverdus kangiga',
+      english: 'Barbell Curl',
+      muscles: ['Biitseps', 'Küünarvarre lihased'],
+      steps: [
+        'Seisa sirgelt, haara kangist althaardega (peopesad üles), õlgade laiuselt.',
+        'Küünarliigest keha kõrval — need ei tohi liikuda.',
+        'Kõverda kang üles rinnale, ainult küünarvarred liiguvad.',
+        'Pigista biitseps ülaasendis.',
+        'Lase aeglaselt alla tagasi.'
+      ],
+      warnings: [
+        'Ära kiiguta keha! Kui pead hoogu võtma, on kaal liiga raske.',
+        'EZ-kang (kõver kang) on õlgadele ja randmetele sõbralikum kui sirge kang.',
+        'Täielik liikumisulatus: päris alla ja päris üles.'
+      ],
+      search: 'barbell bicep curl proper form'
+    },
+    'plank-ebastabiilne': {
+      name: 'Plank ebastabiilsel alusel',
+      english: 'Unstable Plank',
+      muscles: ['Kõhulihased', 'Alaselja lihased', 'Õlad', 'Stabilisaatorid'],
+      steps: [
+        'Tee tavaline plank (küünartoel), aga jalad on pallil / BOSU-l.',
+        'Alternatiiv: küünarnukid pallil, jalad maas.',
+        'Keha sirge, kõht pingul.',
+        'Hoia asendit — ebastabiilsus sunnib rohkem lihased tööle.',
+        'Suurenda aega iga nädalaga (30 sek → 35 sek → 40 sek jne).'
+      ],
+      warnings: [
+        'Alusta tavalise plangiga — mine ebastabiilse juurde alles kui tavaline on lihtne.',
+        'Kui puus vajub, mine tagasi tavalise plangu juurde.',
+        'Hinga rahulikult — hinge kinni hoidmine on levinud viga.'
+      ],
+      search: 'unstable plank exercise ball'
+    },
+    'pokaal-kukk': {
+      name: 'Pokaal-kükk hantliga',
+      english: 'Goblet Squat',
+      muscles: ['Reie nelipealihased', 'Tuharalihased', 'Kõhulihased'],
+      steps: [
+        'Hoia hantlit vertikaalset rinna ees, mõlema käega ülemise otsapidi.',
+        'Jalad õlgadest veidi laiemalt, varbad kergelt väljapoole.',
+        'Istu alla nagu istuksid toolile — puus läheb tahapoole ja alla.',
+        'Lasku nii sügavale, kui tehnika lubab (ideaalis reied paralleelselt maaga).',
+        'Suru jalgadega maast üles tagasi. Põlved varvaste suunas!'
+      ],
+      warnings: [
+        'Põlved EI TOHI minna sissepoole — see on ohtlik põlvedele.',
+        'Alaselg EI TOHI ümarduda — hoia rind üleval ja selg sirge.',
+        'Kannad peavad maas püsima — kui tõusevad, on hüppeliigese liikuvus piiratud.'
+      ],
+      search: 'goblet squat dumbbell tutorial beginner'
+    },
+    'uhe-jala-press': {
+      name: 'Ühe jala press',
+      english: 'Single Leg Press',
+      muscles: ['Reie nelipealihased', 'Tuharalihased'],
+      steps: [
+        'Istu jalapressimasinasse nagu tavalise jalapresside korral.',
+        'Aseta ÜKSAINULT üks jalg platvormi keskele.',
+        'Vabasta lukustus ja lase platvorm aeglaselt alla.',
+        'Suru tagasi üles. Tee kõik kordused ühele jalale, siis vaheta.',
+        'Kasuta kergemat kaalu kui kahe jala pressil!'
+      ],
+      warnings: [
+        'Alusta palju kergema kaaluga kui kahe jala pressil.',
+        'Hoia puus stabiilselt — ära lase sellel keerduda.',
+        'Kui üks jalg on nõrgem, alusta nõrgemast jalast.'
+      ],
+      search: 'single leg press machine tutorial'
+    },
+    'saaretous-istudes': {
+      name: 'Sääretõus istudes',
+      english: 'Seated Calf Raise',
+      muscles: ['Sääremarjad (soleuslihas)'],
+      steps: [
+        'Istu sääretõusu masinasse, polster põlvedel.',
+        'Varbaste pöiad platvormi serval, kannad üle serva.',
+        'Tõuse varvastele nii kõrgele kui võimalik.',
+        'Hoia ülaasendis 1–2 sekundit.',
+        'Lase kannad AEGLASELT alla — tunne venitust.'
+      ],
+      warnings: [
+        'Istudes sääretõus treenib rohkem SOLEUST (sügavamat säärelihast).',
+        'Seistes variant treenib rohkem gastrocnemiust (pindmist).',
+        'Mõlemat varianti on hea teha — nad täiendavad teineteist.'
+      ],
+      search: 'seated calf raise machine tutorial'
+    },
+    't-kangi-soudmine': {
+      name: 'T-kangi sõudmine',
+      english: 'T-Bar Row',
+      muscles: ['Laiselglihas', 'Romblihased', 'Trapetslihas', 'Biitseps'],
+      steps: [
+        'Seisa T-kangi masina kohal (või kasuta nurka kinnitatud kangi), jalad laiemalt.',
+        'Painuta puusast ette ~45° nurga all, selg SIRGE.',
+        'Haara käepidemest, käed lähestikku.',
+        'Tõmba kang kõhu poole, küünarliigese keha kõrvalt tahapoole.',
+        'Pigista abaluud ülaasendis kokku. Lase aeglaselt alla.'
+      ],
+      warnings: [
+        'Alaselg peab jääma SIRGEKS — ümardunud seljaga sõudmine on vigastusohtlik!',
+        'Ära tõmba ainult kätega — mõtle, et küünarliigese lähevad tahapoole.',
+        'Vaata ette, mitte alla — see aitab hoida selga sirge.'
+      ],
+      search: 't-bar row tutorial proper form'
+    },
+    'kitsas-toenglamang': {
+      name: 'Kitsas toenglamang',
+      english: 'Close-Grip Push-Up',
+      muscles: ['Triitseps', 'Rinnalihas', 'Eesmine õlalihas'],
+      steps: [
+        'Mine toenglamangu asendisse, aga käed on õlgade all (mitte laiali).',
+        'Keha on sirge pealaest kandadeni — nagu plangul.',
+        'Lase keha alla, küünarliigese liiguvad keha kõrvale (mitte laiali!).',
+        'Puuduta rinnaga (peaaegu) maad.',
+        'Suru ennast tagasi üles.'
+      ],
+      warnings: [
+        'Küünarliigese peavad jääma keha kõrvale — mitte laiali nagu tavalisel toenglamangul.',
+        'Kui liiga raske, tee põlvedelt — oluline on TEHNIKA.',
+        'Puus ei tohi vajuda — hoia kõhulihased pingul.'
+      ],
+      search: 'close grip push up tutorial'
+    },
+    'reie-superset': {
+      name: 'Reie tagaosa kõverdus + Reie esiosa sirutus',
+      english: 'Leg Curl + Leg Extension Superset',
+      muscles: ['Reie tagaosa', 'Reie nelipealihased'],
+      steps: [
+        'SUPERSET = kaks harjutust järjest ilma puhkuseta.',
+        'HARJUTUS 1 — Reie tagaosa kõverdus: lamades masinas, kõverda jalad üles. 12 kordust.',
+        'KOHE EDASI (ilma puhkuseta):',
+        'HARJUTUS 2 — Reie esiosa sirutus: istudes masinas, siruta jalad ette. 12 kordust.',
+        'Nüüd puhka 90 sekundit. Korda.'
+      ],
+      warnings: [
+        'Supersetid on rasked — kasuta veidi kergemat kaalu kui tavaliselt.',
+        'Sirutusmasinal: ära lase jalal kukkuda, kontrolli laskumist.',
+        'Kõverdusmasinal: ära tõsta puusa — keha jääb paigale.'
+      ],
+      search: 'leg curl leg extension superset'
+    },
+    'valjaasted': {
+      name: 'Väljaasted hantlitega',
+      english: 'Dumbbell Lunges',
+      muscles: ['Reie nelipealihased', 'Tuharalihased', 'Reie tagaosa'],
+      steps: [
+        'Seisa sirgelt, hantlid kätes keha kõrval.',
+        'Astu ühe jalaga pikk samm ette.',
+        'Lase keha alla, kuni mõlemad põlved on ~90° nurga all.',
+        'Tagumine põlv EI PUUTU maad — jää 2–3 cm kõrgusele.',
+        'Suru eesmise jala kaudu tagasi algasendisse. Vaheta jalga.'
+      ],
+      warnings: [
+        'Põlv ei tohi minna üle varba — kui läheb, astu pikem samm.',
+        'Keha püsib vertikaalne — ära kaldu ette.',
+        'Kui tasakaal on raske, tee kohapeal väljaasteid (mitte kõndides).'
+      ],
+      search: 'dumbbell lunges tutorial beginner'
+    },
+    'saaretous-huppega': {
+      name: 'Sääretõus hüppega',
+      english: 'Explosive Calf Raise / Calf Jump',
+      muscles: ['Sääremarjad', 'Achilleuse kõõlus'],
+      steps: [
+        'Seisa sirgelt, jalad õlgade laiuselt.',
+        'Tõuse varvastele ja lisa väike hüpe!',
+        'Maandumine varvastele — mitte kandadele.',
+        'Kohe järgmine kordus — kiire tempo.',
+        'See arendab plahvatusjõudu ja säärelihaseid.'
+      ],
+      warnings: [
+        'Maandu ALATI varvastele, mitte kandadele — see kaitseb liigeseid.',
+        'Alusta ilma lisakaaluta.',
+        'Kui kannaöõlus valutab, tee tavalist sääretõusu ilma hüppeta.'
+      ],
+      search: 'explosive calf raise jump exercise'
+    },
+    'biitsepsi-superset': {
+      name: 'Biitsepsi kõverdus + Haamer-kõverdus',
+      english: 'Bicep Curl + Hammer Curl Superset',
+      muscles: ['Biitseps', 'Küünavarrelihas (brachioradialis)'],
+      steps: [
+        'SUPERSET = kaks harjutust järjest ilma puhkuseta.',
+        'HARJUTUS 1 — Biitsepsi kõverdus: peopesad üles, kõverda hantlid üles. 10 kordust.',
+        'KOHE EDASI:',
+        'HARJUTUS 2 — Haamer-kõverdus: peopesad vastakuti (nagu hoiaksid haamrit), kõverda üles. 10 kordust.',
+        'Puhka 90 sekundit. Korda.'
+      ],
+      warnings: [
+        'Haamer-kõverdusel jäävad peopesad kogu aeg vastakuti — ära pööra randmeid!',
+        'Kasuta kergemat kaalu kui tavaliselt — superset on raskem.',
+        'Mõlemal: küünarliiges keha kõrval, ainult küünarvarred liiguvad.'
+      ],
+      search: 'bicep curl hammer curl superset'
+    },
+    'selja-sirutus': {
+      name: 'Selja sirutus (hüperekstensioon)',
+      english: 'Back Extension / Hyperextension',
+      muscles: ['Alaselja lihased', 'Tuharalihased', 'Reie tagaosa'],
+      steps: [
+        'Aseta end hüperekstensiooni pingile — puus üle serva, jalad fikseeritud.',
+        'Käed rinna peal risti (või pea taga raskema variandi jaoks).',
+        'Lase ülakeha AEGLASELT alla, kuni keha on ~90° nurga all.',
+        'Tõsta ülakeha tagasi üles, kuni keha on sirge (mitte kaugemale!).',
+        'Pigista tuharalihased ülaasendis.'
+      ],
+      warnings: [
+        'ÄRA tõsta ülakeha sirgest kõrgemale — see ülekoormab lülisammast.',
+        'Liigutus on aeglane ja kontrollitud — mitte hoo või kiiruga.',
+        'Algajana alusta ilma lisakaaluta.'
+      ],
+      search: 'back extension hyperextension proper form'
+    }
+  };
+
+  // ==================== MODAL ====================
+  function openExModal(exKey) {
+    const ex = exercises[exKey];
+    if (!ex) return;
+
+    document.getElementById('modalTitle').textContent = ex.name;
+    document.getElementById('modalSubtitle').textContent = ex.english;
+
+    const musclesEl = document.getElementById('modalMuscles');
+    musclesEl.innerHTML = ex.muscles.map(m => '<span class="modal-muscle-tag">' + m + '</span>').join('');
+
+    const stepsEl = document.getElementById('modalSteps');
+    stepsEl.innerHTML = ex.steps.map((s, i) => '<li><span class="step-num">' + (i+1) + '</span><span>' + s + '</span></li>').join('');
+
+    const warningsEl = document.getElementById('modalWarnings');
+    const warningsTitle = document.getElementById('modalWarningsTitle');
+    if (ex.warnings && ex.warnings.length) {
+      warningsEl.innerHTML = ex.warnings.map(w => '<li>' + w + '</li>').join('');
+      warningsEl.style.display = '';
+      warningsTitle.style.display = '';
+    } else {
+      warningsEl.style.display = 'none';
+      warningsTitle.style.display = 'none';
+    }
+
+    const videoBtn = document.getElementById('modalVideoBtn');
+    videoBtn.href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(ex.search || ex.english + ' tutorial');
+
+    document.getElementById('exModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeModal() {
+    document.getElementById('exModal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  // Close on overlay click
+  document.getElementById('exModal').addEventListener('click', function(e) {
+    if (e.target === this) closeModal();
+  });
+
+  // Close on Escape
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeModal();
+  });
+
+  // Attach click handlers to all exercise names
+  document.querySelectorAll('.ex-name[data-ex]').forEach(el => {
+    el.addEventListener('click', function(e) {
+      e.stopPropagation();
+      openExModal(this.dataset.ex);
+    });
+  });
+
+  // ==================== TOGGLE DAYS ====================
+  function toggleDay(id) {
+    const card = document.getElementById(id);
+    if (!card) return;
+    card.classList.toggle('open');
+  }
+
+  // ==================== PHASE TABS ====================
+  function showPhase(phase) {
+    document.querySelectorAll('.week-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById(phase).classList.add('active');
+    event.currentTarget.classList.add('active');
+  }
+
+  // ==================== TRACKER ====================
+  const TOTAL_WORKOUTS = 36;
+  const TOTAL_DAYS = 84;
+  const WEEK_PATTERN = [1, 0, 1, 0, 1, 2, 0];
+
+  const grid = document.getElementById('trackerGrid');
+  const trackerState = JSON.parse(localStorage.getItem('beastTracker') || '{}');
+
+  for (let i = 0; i < TOTAL_DAYS; i++) {
+    const dayOfWeek = i % 7;
+    const type = WEEK_PATTERN[dayOfWeek];
+    const weekNum = Math.floor(i / 7) + 1;
+    const dayNum = (i % 7) + 1;
+
+    const cell = document.createElement('div');
+    cell.className = 'tracker-cell';
+
+    if (type === 0) {
+      cell.classList.add('rest-day');
+      cell.textContent = 'R';
+    } else if (type === 2) {
+      cell.classList.add('rest-day');
+      cell.textContent = '🏃';
+      cell.style.fontSize = '16px';
+    } else {
+      const key = 'day-' + i;
+      cell.textContent = weekNum + '.' + dayNum;
+      if (trackerState[key]) cell.classList.add('done');
+      cell.addEventListener('click', function() {
+        cell.classList.toggle('done');
+        trackerState[key] = cell.classList.contains('done');
+        try { localStorage.setItem('beastTracker', JSON.stringify(trackerState)); } catch(e){}
+        updateProgress();
+      });
+    }
+    grid.appendChild(cell);
+  }
+
+  function updateProgress() {
+    const done = Object.values(trackerState).filter(Boolean).length;
+    const pct = Math.round((done / TOTAL_WORKOUTS) * 100);
+    document.getElementById('progressBar').style.width = Math.min(pct, 100) + '%';
+    document.getElementById('progressText').textContent = done + ' / ' + TOTAL_WORKOUTS + ' treeningut tehtud';
+    document.getElementById('progressPct').textContent = Math.min(pct, 100) + '%';
+  }
+
+  updateProgress();
+</script>
+</body>
+</html>
